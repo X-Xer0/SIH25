@@ -1,0 +1,40 @@
+database:
+  host: "localhost"
+  port: 5432
+  name: "saralintern"
+  user: "postgres"
+  password: "password"
+
+redis:
+  host: "localhost"
+  port: 6379
+
+model:
+  student_model_path: "models/student_model.tflite"
+  teacher_model_path: "models/teacher_model"
+  vectorizer_path: "models/tfidf_vectorizer.joblib"
+  skill_taxonomy_path: "models/skill_taxonomy.json"
+
+retrieval:
+  top_n_candidates: 50
+  tfidf_max_features: 2000
+  min_similarity_threshold: 0.1
+
+features:
+  skill_sim_weight: 0.3
+  edu_match_weight: 0.2
+  interest_overlap_weight: 0.15
+  location_score_weight: 0.2
+  popularity_weight: 0.1
+  deadline_weight: 0.05
+
+training:
+  batch_size: 128
+  epochs: 50
+  learning_rate: 0.001
+  early_stopping_patience: 10
+
+serving:
+  host: "0.0.0.0"
+  port: 8000
+  cache_ttl_hours: 24
